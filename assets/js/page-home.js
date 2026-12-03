@@ -8,15 +8,11 @@
     { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]
   ));
 
-  /* stage 1 of the lock: these four answers open with l, l, m, s.
-     The dot is visible but subtle; the hint names the categories. */
-  const STAGE1 = new Set([3, 4, 5, 8]);
-
   function renderQa() {
     const host = document.getElementById('qa-list');
     if (!host || typeof QA === 'undefined') return;
     host.innerHTML = QA.map((item, i) => `
-      <article class="qa-item${STAGE1.has(i + 1) ? ' stage1' : ''}" id="qa-${i + 1}">
+      <article class="qa-item" id="qa-${i + 1}">
         <details>
           <summary class="qa-q">
             <span class="lang-en"><span class="q-tag">[Q]</span>${esc(item.q)}</span>
@@ -28,12 +24,6 @@
           </p>
         </details>
       </article>`).join('');
-
-    /* stage 1: those four answers open with l, l, m, s */
-    const letters = [3, 4, 5, 8].map((n) => (QA[n - 1].a || '').trim().charAt(0).toLowerCase()).join('');
-    const el = document.getElementById('stage1');
-    if (el) el.dataset.segment = letters;
-    if (letters === 'llms') if (window.ctfFound) window.ctfFound(1);
   }
 
   function renderValues() {

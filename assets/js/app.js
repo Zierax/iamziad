@@ -320,10 +320,6 @@
         </a>`).join('');
     }
 
-    /* stage 2 of the lock: the segment was sitting in this file all along */
-    if (typeof STAGE2_SEGMENT === 'string' && STAGE2_SEGMENT === 'orbit') {
-      if (window.ctfFound) window.ctfFound(2);
-    }
   }
 
   window.IAM = { toast, applyLang, applyTheme, currentLang, currentTheme };

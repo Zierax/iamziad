@@ -151,9 +151,5 @@ const QA = [
 
   { q: 'What is the plan?', qAr: 'الخطة إيه؟',
     a: 'Finish the second novel. Keep the systems small and working instead of big and impressive. Learn the proofs I keep pretending I understand. Lift a bit more than I should.',
-    aAr: 'أخلص الرواية التانية. أخلي الأنظمة صغيرة وشغالة بدل كبيرة ومبهرة. أتعلم البراهين اللي بأفترض طول الوقت إني فاهمها. أرفع أكتر من اللازم.' },
-
-  { q: 'Why is there a countdown on this page?', qAr: 'ليه في countdown في الصفحة دي؟',
-    a: 'Because there is a date, and the title of what happens on that date is locked. It is not a secret, it is a puzzle. Read the page, use what you find, and if you get it you are as informed as I am.',
-    aAr: 'عشان في تاريخ، وعنوان اللي هيحصل في التاريخ ده مقفول. مش سر، ده ألغاز. اقرأ الصفحة، استخدم اللي فيها، ولو كسرته هتبقى عارف زيي بالظبط.' }
+    aAr: 'أخلص الرواية التانية. أخلي الأنظمة صغيرة وشغالة بدل كبيرة ومبهرة. أتعلم البراهين اللي بأفترض طول الوقت إني فاهمها. أرفع أكتر من اللازم.' }
 ];

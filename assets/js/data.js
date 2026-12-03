@@ -47,11 +47,6 @@ const MAP_NODES = [
     url: 'https://ziad-portfolio-six.vercel.app', note: 'the real one', noteAr: 'الموقع الأصلي' }
 ];
 
-/* stage 2 of the lock. Deliberately inert — nothing reads this. It exists so
-   that a player who opens the source of this file finds it, which is exactly
-   the intended stage-2 discovery. */
-const STAGE2_SEGMENT = 'orbit';
-
 const MAP_KINDS = {
   me:    { color: '--neon',    label: 'me',     labelAr: 'أنا' },
   code:  { color: '--cyan',    label: 'code',   labelAr: 'كود' },
