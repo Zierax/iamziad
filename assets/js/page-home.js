@@ -15,12 +15,12 @@
       <article class="qa-item" id="qa-${i + 1}">
         <details>
           <summary class="qa-q">
-            <span class="lang-en"><span class="q-tag">[Q]</span>${esc(item.q)}</span>
-            <span class="lang-ar"><span class="q-tag">[س]</span>${esc(item.qAr)}</span>
+            <span class="lang-en"><span class="q-tag">Q</span>${esc(item.q)}</span>
+            <span class="lang-ar"><span class="q-tag">س</span>${esc(item.qAr)}</span>
           </summary>
           <p class="qa-a">
-            <span class="lang-en"><span class="a-tag">[A]</span>${esc(item.a)}</span>
-            <span class="lang-ar"><span class="a-tag">[ج]</span>${esc(item.aAr)}</span>
+            <span class="lang-en"><span class="a-tag">A:</span>${esc(item.a)}</span>
+            <span class="lang-ar"><span class="a-tag">ج:</span>${esc(item.aAr)}</span>
           </p>
         </details>
       </article>`).join('');
