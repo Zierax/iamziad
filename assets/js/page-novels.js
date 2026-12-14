@@ -97,7 +97,7 @@
         <div class="tab-panel${i === 0 ? ' active' : ''}" id="tab-${n.id}">
           <div class="card" style="margin-bottom:1.4rem">
             <h3 style="font-size:1.3rem">${esc(n.title)}</h3>
-            <p class="kicker" style="font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--neon);margin:0 0 .9rem">
+            <p class="kicker" style="font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--tang-dk);margin:0 0 .9rem">
               <span class="lang-en">${esc(n.subtitleEn)}</span><span class="lang-ar">${esc(n.subtitleAr)}</span>
             </p>
             <p><span class="lang-en">${esc(n.blurbEn)}</span><span class="lang-ar">${esc(n.blurbAr)}</span></p>
