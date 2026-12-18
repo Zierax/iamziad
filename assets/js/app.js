@@ -13,6 +13,7 @@
   const TITLE_EN = document.title;
   const TITLES_AR = {
     '/': 'زياد صلاح (Zierax) — شخص في الجيزة بيعمل حاجات',
+    '/division36/': 'Division-36 — النسخة الشخصية | زياد صلاح',
     '/now/': 'الآن — زياد صلاح',
     '/map/': 'خريطة الإنترنت — زياد صلاح',
     '/projects/': 'مشاريع — زياد صلاح',

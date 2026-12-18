@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Division-36 — the personal edition | Ziad Salah</title>
+<meta name="description" content="Division-36 is the independent systems lab founded by Ziad Salah (Zierax). This is the personal, unserious edition of its website. The serious one is the portfolio.">
+<link rel="canonical" href="https://personal.iamziad.isroot.in/division36/">
+<link rel="alternate" hreflang="en" href="https://personal.iamziad.isroot.in/division36/">
+<link rel="alternate" hreflang="ar" href="https://personal.iamziad.isroot.in/division36/?lang=ar">
+<link rel="alternate" hreflang="x-default" href="https://personal.iamziad.isroot.in/division36/">
+<link rel="me" href="https://ziad-portfolio-six.vercel.app/">
+<link rel="me" href="https://github.com/Zierax">
+<link rel="me" href="https://x.com/Zierax_X">
+<link rel="me" href="https://www.linkedin.com/in/z14d/">
+<link rel="me" href="https://orcid.org/0009-0002-6813-2416">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&family=Cairo:wght@400;700;900&family=Lalezar&family=Fredoka:wght@400;500;600;700&display=swap">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("iam.theme")||"light")}catch(_){}</script>
+<script>try{var q=new URLSearchParams(location.search).get("lang");var s=(q==="ar"||q==="en")?q:(localStorage.getItem("iam.lang")||"en");if(s!=="ar")s="en";var h=document.documentElement;h.setAttribute("data-lang",s);h.setAttribute("lang",s);h.setAttribute("dir",s==="ar"?"rtl":"ltr")}catch(_){}</script>
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://personal.iamziad.isroot.in/#person",
+  "name": "Ziad Salah",
+  "alternateName": ["Zierax", "0xzyo"],
+  "url": "https://personal.iamziad.isroot.in/",
+  "image": "https://personal.iamziad.isroot.in/ziad.jpg",
+  "jobTitle": "Mission-Critical Systems Safety, Security and Sustainability Engineer (MCS-SSS)",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Division-36",
+    "url": "https://github.com/Division-36"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Giza",
+    "addressCountry": "EG"
+  },
+  "sameAs": [
+    "https://ziad-portfolio-six.vercel.app/",
+    "https://github.com/Zierax",
+    "https://github.com/Division-36",
+    "https://orcid.org/0009-0002-6813-2416",
+    "https://scholar.google.com/citations?user=7BeAeLcAAAAJ&hl=ar",
+    "https://www.linkedin.com/in/z14d/",
+    "https://x.com/Zierax_X",
+    "https://hackerone.com/0xzyo",
+    "https://tryhackme.com/p/Zierax"
+  ],
+  "knowsAbout": [
+    "Artificial intelligence",
+    "Explainable AI",
+    "Mission-critical systems",
+    "Systems safety",
+    "Security engineering",
+    "Sustainability engineering"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://personal.iamziad.isroot.in/division36/#division-36",
+  "name": "Division-36",
+  "url": "https://github.com/Division-36",
+  "foundingDate": "2026",
+  "founder": {
+    "@type": "Person",
+    "@id": "https://personal.iamziad.isroot.in/#person",
+    "name": "Ziad Salah"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Giza",
+    "addressCountry": "EG"
+  }
+}
+</script>
+<style>
+  .lab-hero { position: relative; }
+  .lab-stamp {
+    position: absolute; top: .4rem; right: .2rem;
+    border: 3px double var(--tang-dk); color: var(--tang-dk);
+    font-family: var(--font-px); font-size: .58rem; letter-spacing: .08em;
+    padding: .45rem .6rem; border-radius: 6px; transform: rotate(9deg);
+    opacity: .9; pointer-events: none;
+  }
+  html[dir='rtl'] .lab-stamp { right: auto; left: .2rem; transform: rotate(-9deg); }
+  .lab-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.1rem; }
+  .lab-chip {
+    font-family: var(--font-display); font-size: .78rem; font-weight: 500;
+    border: 2.5px solid var(--line); background: var(--bg-2); color: var(--ink);
+    padding: .28rem .7rem; box-shadow: 2px 2px 0 var(--shadow);
+    transform: rotate(var(--r, -1deg));
+  }
+  .lab-chip:nth-child(2n) { --r: 1.6deg; background: var(--sun); }
+  .lab-chip:nth-child(3n) { --r: -2.2deg; background: var(--bg-3); }
+  .marquee {
+    overflow: hidden; border-block: 3px solid var(--line);
+    background: var(--sun); color: var(--on-fill); margin-top: 1.5rem;
+  }
+  .marquee-track {
+    display: flex; width: max-content;
+    animation: lab-marquee 28s linear infinite;
+    font-family: var(--font-px); font-size: .68rem; padding: .4rem 0;
+  }
+  .marquee-track span { padding-inline: 1rem; white-space: nowrap; }
+  @keyframes lab-marquee { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+  .lab-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem; margin-top: .8rem;
+  }
+  .lab-card {
+    position: relative; background: var(--bg-2); border: 3px solid var(--line);
+    border-radius: var(--r); padding: 1.1rem 1.1rem 1.2rem;
+    box-shadow: var(--pop); transform: rotate(var(--r, -.7deg));
+  }
+  .lab-card:nth-child(2n) { --r: .9deg; }
+  .lab-card:nth-child(3n) { --r: -1.4deg; }
+  .lab-card::before {
+    content: ""; position: absolute; top: -.55rem; left: 1.2rem;
+    width: 3.2rem; height: 1.1rem; transform: rotate(-3deg);
+    background: color-mix(in srgb, var(--sun) 72%, transparent);
+    border: 1px solid color-mix(in srgb, var(--line) 30%, transparent);
+  }
+  html[dir='rtl'] .lab-card::before { left: auto; right: 1.2rem; transform: rotate(3deg); }
+  .lab-card h2, .lab-card h3 { margin: 0 0 .4rem; font-family: var(--font-display); font-size: 1.05rem; }
+  .lab-card p { margin: 0; color: var(--ink-2); }
+  .lab-num {
+    display: block; margin-bottom: .35rem;
+    font-family: var(--font-px); font-size: .6rem; color: var(--tang-dk);
+  }
+  .lab-term {
+    margin: 0; background: #1a1612; color: #f7f1e6;
+    border: 3px solid var(--line); border-radius: 12px;
+    padding: 1rem 1.1rem; overflow-x: auto;
+    font-family: var(--font-term); font-size: 1.05rem; line-height: 1.45;
+    box-shadow: var(--pop-lg); transform: rotate(.5deg);
+  }
+  .lab-term .k { color: #ffc93c; }
+  .lab-term .v { color: #8ef0b8; }
+  .lab-term .c { color: #b9ad9c; }
+  .lab-note {
+    margin-top: 1rem; font-size: .82rem; font-weight: 700; color: var(--muted);
+  }
+  .lab-polaroid {
+    display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;
+    background: var(--bg-2); border: 3px solid var(--line); border-radius: var(--r);
+    padding: .9rem; box-shadow: var(--pop); transform: rotate(-1.2deg);
+  }
+  .lab-polaroid img {
+    width: 8.5rem; max-width: 40%; aspect-ratio: 4 / 5; object-fit: cover;
+    border: 3px solid var(--line); background: var(--bg-3);
+  }
+  .lab-polaroid p { margin: 0; flex: 1 1 12rem; color: var(--ink-2); }
+  .lab-polaroid b { font-family: var(--font-display); color: var(--ink); }
+  .lab-faq { border-bottom: 2px dashed var(--line); padding: .65rem 0; }
+  .lab-faq:last-child { border-bottom: 0; }
+  .lab-faq summary { font-family: var(--font-display); font-weight: 600; cursor: pointer; }
+  .lab-faq p { margin: .45rem 0 0; color: var(--ink-2); }
+  .lab-small { font-size: .78rem; font-weight: 700; color: var(--muted); margin-top: 1.2rem; }
+</style>
+</head>
+
+<body data-page="/division36/">
+<a href="#main" class="skip-link"><span class="lang-en">Skip to content</span><span class="lang-ar">روح للمحتوى</span></a>
+
+<header class="chrome">
+  <a class="chrome-brand" href="/">iam<b>ziad</b></a>
+  <nav class="chrome-nav" aria-label="Main">
+    <a href="/"><span class="lang-en">Home</span><span class="lang-ar">البيت</span></a>
+    <a href="/now/"><span class="lang-en">Now</span><span class="lang-ar">دلوقتي</span></a>
+    <a href="/map/"><span class="lang-en">Internet Map</span><span class="lang-ar">خريطة النت</span></a>
+    <a href="/projects/"><span class="lang-en">Projects</span><span class="lang-ar">المشاريع</span></a>
+    <a href="/quotes/"><span class="lang-en">Quotes</span><span class="lang-ar">اقتباسات</span></a>
+    <a href="/novels/"><span class="lang-en">Novels</span><span class="lang-ar">الروايات</span></a>
+    <a href="/music/"><span class="lang-en">Music</span><span class="lang-ar">الأغاني</span></a>
+  </nav>
+  <div class="chrome-tools">
+    <button class="tgl" data-lang-btn="en" aria-pressed="true">EN</button>
+    <button class="tgl" data-lang-btn="ar" aria-pressed="false">AR</button>
+    <button class="tgl" data-theme-btn aria-label="Toggle theme">LIGHT</button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <a class="back" href="/"><span class="dir-arrow" aria-hidden="true">&larr;</span> <span class="lang-en">home</span><span class="lang-ar">البيت</span></a>
+
+  <section class="hero lab-hero">
+    <span class="lab-stamp" aria-hidden="true">UNCERTIFIED</span>
+    <p class="eyebrow"><span class="lang-en">an independent systems lab · population: one</span><span class="lang-ar">معمل أنظمة مستقل · عدد السكان: واحد</span></p>
+    <h1 class="page-title">Division<span class="cursor">-36</span></h1>
+    <p class="lede">
+      <span class="lang-en">We do mission-critical systems, security tooling, and public benchmarks. “We” is carrying that sentence alone.</span>
+      <span class="lang-ar">بنشتغل على أنظمة حرجة، أدوات أمان، وقياسات علنية. كلمة «إحنا» شايلة الجملة دي لوحدها.</span>
+    </p>
+    <div class="lab-chips" aria-hidden="false">
+      <span class="lab-chip"><span class="lang-en">Giza, Egypt</span><span class="lang-ar">الجيزة، مصر</span></span>
+      <span class="lab-chip"><span class="lang-en">est. 2026</span><span class="lang-ar">اتأسس ٢٠٢٦</span></span>
+      <span class="lab-chip"><span class="lang-en">1 founder</span><span class="lang-ar">مؤسس واحد</span></span>
+      <span class="lab-chip"><span class="lang-en">benchmarks: self-measured</span><span class="lang-ar">القياسات: من عندنا</span></span>
+      <span class="lab-chip"><span class="lang-en">round: opening</span><span class="lang-ar">الجولة: بتفتح</span></span>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>MISSION-CRITICAL ★ SECURITY TOOLING ★ PUBLIC BENCHMARKS ★ SELF-MEASURED ★ GIZA, EGYPT ★ ONE CHAIR ★</span>
+      <span>MISSION-CRITICAL ★ SECURITY TOOLING ★ PUBLIC BENCHMARKS ★ SELF-MEASURED ★ GIZA, EGYPT ★ ONE CHAIR ★</span>
+    </div>
+  </div>
+
+  <section id="what">
+    <p class="eyebrow"><span class="lang-en">what we do</span><span class="lang-ar">بنعمل إيه</span></p>
+    <div class="lab-grid">
+      <article class="lab-card">
+        <span class="lab-num">01</span>
+        <h2><span class="lang-en">Mission-critical systems</span><span class="lang-ar">أنظمة حرجة</span></h2>
+        <p><span class="lang-en">Software where falling over is not a personality trait. We build it, then we stare at it until it behaves.</span><span class="lang-ar">برمجيات الوقوع مش صفة شخصية فيها. بنبنيها، وبعدين بنبصلها كتير لحد ما تتصرف.</span></p>
+      </article>
+      <article class="lab-card">
+        <span class="lab-num">02</span>
+        <h2><span class="lang-en">Security tooling</span><span class="lang-ar">أدوات أمان</span></h2>
+        <p><span class="lang-en">Tools that find the problem before the problem finds you. Usually by being paranoid in public.</span><span class="lang-ar">أدوات بتلاقي المشكلة قبل ما المشكلة تلاقيك. غالباً لأنها paranoid بشكل علني.</span></p>
+      </article>
+      <article class="lab-card">
+        <span class="lab-num">03</span>
+        <h2><span class="lang-en">Public benchmarks</span><span class="lang-ar">قياسات علنية</span></h2>
+        <p><span class="lang-en">Numbers we measured ourselves. Methodology public. Not third-party certified. We know. It is in the footer.</span><span class="lang-ar">أرقام قسناها بنفسنا. المنهجية علنية. مش معتمدة من طرف تالت. عارفين. مكتوبة في الفوتر.</span></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="shelf">
+    <p class="eyebrow"><span class="lang-en">the shelf</span><span class="lang-ar">الرف</span></p>
+    <div class="lab-grid">
+      <article class="lab-card">
+        <span class="lab-num">PRODUCT 01</span>
+        <h3>Planck-99</h3>
+        <p><span class="lang-en">The one with the physics name. It detects things. The README is braver than this page.</span><span class="lang-ar">اللي اسمه من الفيزيا. بيكتشف حاجات. الـ README أشجع من الصفحة دي.</span></p>
+      </article>
+      <article class="lab-card">
+        <span class="lab-num">PRODUCT 02</span>
+        <h3>Z-Jail</h3>
+        <p><span class="lang-en">Also a paper. Accepted at NILES 2026. Accepted, not published. We will keep saying it.</span><span class="lang-ar">كمان ورقة بحثية. مقبولة في NILES 2026. مقبولة، مش منشورة. هنفضل نكررها.</span></p>
+      </article>
+      <article class="lab-card">
+        <span class="lab-num">PRODUCT 03</span>
+        <h3>Z-Privesc</h3>
+        <p><span class="lang-en">It exists. Next question.</span><span class="lang-ar">موجود. السؤال اللي بعده.</span></p>
+      </article>
+      <article class="lab-card">
+        <span class="lab-num">PRODUCT 04</span>
+        <h3>Axiom-WAF</h3>
+        <p><span class="lang-en">A web application firewall. Or a firewall for axioms. We contain multitudes.</span><span class="lang-ar">فايروول لتطبيقات الويب. أو فايروول للمسلّمات. إحنا واسعين.</span></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="numbers">
+    <p class="eyebrow"><span class="lang-en">the numbers</span><span class="lang-ar">الأرقام</span></p>
+    <pre class="lab-term"><code><span class="c">$</span> div36 --status
+lab............. <span class="v">independent</span>
+employees....... <span class="v">1</span>
+office.......... <span class="v">Giza, Egypt</span>
+products........ <span class="v">4</span>
+benchmarks...... <span class="v">self-measured</span>
+methodology..... <span class="v">public</span>
+certification... <span class="v">not third-party</span>
+funding......... <span class="v">round opening</span>
+meetings........ <span class="v">0</span>
+vibes........... <span class="k">load-bearing</span></code></pre>
+    <p class="lab-note"><span class="lang-en">Self-measured benchmarks. Methodology public. Not third-party certified. That is the whole disclaimer.</span><span class="lang-ar">قياسات من عندنا. المنهجية علنية. مش معتمدة من طرف تالت. ده كل التنويه.</span></p>
+  </section>
+
+  <section id="funding">
+    <p class="eyebrow"><span class="lang-en">funding</span><span class="lang-ar">التمويل</span></p>
+    <div class="lab-card" style="--r:-.5deg">
+      <p><span class="lang-en">The round is opening. We are raising. That is the update. There is no lead investor to announce, no number to quote, and no deck with a spaceship on it.</span><span class="lang-ar">الجولة بتفتح. بنجمع تمويل. ده التحديث. مفيش مستثمر رئيسي نعلنه، ولا رقم نقتبسه، ولا deck عليه صاروخ.</span></p>
+    </div>
+  </section>
+
+  <section id="team">
+    <p class="eyebrow"><span class="lang-en">the team</span><span class="lang-ar">الفريق</span></p>
+    <div class="lab-polaroid">
+      <img src="/ziad.jpg" alt="Ziad Salah" width="340" height="425" loading="lazy">
+      <p>
+        <b>Ziad Salah</b> — <span class="lang-en">founder, CEO, CTO, compliance, and the person who answers the email. The org chart is a circle with one dot and a very confident arrow.</span><span class="lang-ar">المؤسس، والـ CEO، والـ CTO، والكومبليانس، والشخص اللي بيرد على الإيميل. الهيكل التنظيمي دايرة فيها نقطة واحدة وسهم واثق جداً.</span><br><br>
+        <span class="lang-en">Role: Mission-Critical Systems Safety, Security and Sustainability Engineer (MCS-SSS). Also founder. Also the intern. Head of Security is the founder too; there is no separation of duties, and barely separation of rooms.</span><span class="lang-ar">الدور: مهندس سلامة وأمان واستدامة الأنظمة الحرجة (MCS-SSS). وكمان المؤسس. وكمان المتدرب. ورئيس الأمن هو المؤسس برضه؛ مفيش فصل مهام، وبالكاد فيه فصل أوض.</span>
+      </p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <p class="eyebrow"><span class="lang-en">questions nobody asked</span><span class="lang-ar">أسئلة محدش سألها</span></p>
+    <details class="lab-faq">
+      <summary><span class="lang-en">Is Division-36 a company?</span><span class="lang-ar">Division-36 شركة؟</span></summary>
+      <p><span class="lang-en">It is a lab. “Lab” is a word that lets us be small on purpose.</span><span class="lang-ar">معمل. كلمة «معمل» بتخلينا صغيرين بشكل مقصود.</span></p>
+    </details>
+    <details class="lab-faq">
+      <summary><span class="lang-en">Do you have customers?</span><span class="lang-ar">عندكم عملاء؟</span></summary>
+      <p><span class="lang-en">We have users and issue reports. The rest is a rumor we are not starting.</span><span class="lang-ar">عندنا مستخدمين وتقارير مشاكل. الباقي إشاعة مش هنبدأها.</span></p>
+    </details>
+    <details class="lab-faq">
+      <summary><span class="lang-en">Can I join?</span><span class="lang-ar">أقدر أنضم؟</span></summary>
+      <p><span class="lang-en">There is one chair. It is occupied. The chair is also the desk.</span><span class="lang-ar">فيه كرسي واحد. مشغول. والكرسي هو المكتب كمان.</span></p>
+    </details>
+    <details class="lab-faq">
+      <summary><span class="lang-en">Can I invest?</span><span class="lang-ar">أقدر أستثمر؟</span></summary>
+      <p><span class="lang-en">The round is opening. See the funding section. Bring patience and a short email.</span><span class="lang-ar">الجولة بتفتح. شوف قسم التمويل. هات صبر وإيميل قصير.</span></p>
+    </details>
+    <details class="lab-faq">
+      <summary><span class="lang-en">Is this the real website?</span><span class="lang-ar">ده الموقع الحقيقي؟</span></summary>
+      <p><span class="lang-en">No. The grown-up one is on the portfolio. This is the one with feelings.</span><span class="lang-ar">لأ. الموقع الجد موجود على البورتفوليو. ده اللي عنده مشاعر.</span></p>
+    </details>
+    <details class="lab-faq">
+      <summary><span class="lang-en">Why 36?</span><span class="lang-ar">ليه ٣٦؟</span></summary>
+      <p><span class="lang-en">We had a number and a dash. The rest is mysticism.</span><span class="lang-ar">كان عندنا رقم وشرطة. الباقي صوفية.</span></p>
+    </details>
+  </section>
+
+  <section id="contact">
+    <p class="eyebrow"><span class="lang-en">contact</span><span class="lang-ar">التواصل</span></p>
+    <div class="lab-card" style="--r:.6deg">
+      <p><span class="lang-en">GitHub issues are the reception desk. The portfolio is the grown-up site. This page is the break room.</span><span class="lang-ar">الـ issues على GitHub هي الاستقبال. البورتفوليو هو الموقع الجد. الصفحة دي هي غرفة الاستراحة.</span></p>
+      <div class="chip-row" style="margin-top:.9rem">
+        <a class="btn primary" href="https://github.com/Division-36" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn" href="https://ziad-portfolio-six.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="lang-en">Portfolio</span><span class="lang-ar">البورتفوليو</span></a>
+      </div>
+    </div>
+    <p class="lab-small"><span class="lang-en">Not a law firm. Not financial advice. Barely technical advice.</span><span class="lang-ar">مش مكتب محاماة. مش نصيحة مالية. وبالكاد نصيحة تقنية.</span></p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <nav class="social" aria-label="Elsewhere">
+    <a href="https://ziad-portfolio-six.vercel.app/" target="_blank" rel="noopener noreferrer">Portfolio / research dossier</a>
+    <a href="https://github.com/Zierax" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://github.com/Division-36" target="_blank" rel="noopener noreferrer">Division-36</a>
+    <a href="https://orcid.org/0009-0002-6813-2416" target="_blank" rel="noopener noreferrer">ORCID</a>
+    <a href="https://scholar.google.com/citations?user=7BeAeLcAAAAJ&hl=ar" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+    <a href="https://www.linkedin.com/in/z14d/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://x.com/Zierax_X" target="_blank" rel="noopener noreferrer">X</a>
+    <a href="https://hackerone.com/0xzyo" target="_blank" rel="noopener noreferrer">HackerOne</a>
+    <a href="https://tryhackme.com/p/Zierax" target="_blank" rel="noopener noreferrer">TryHackMe</a>
+  </nav>
+  <p>Giza, Egypt</p>
+</footer>
+<script src="/assets/js/app.js"></script>
+</body>
+</html>
