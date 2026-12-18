@@ -180,6 +180,8 @@ a:hover { color: var(--grape); }
 }
 .chrome-nav a:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--shadow); color: var(--tang-dk); }
 .chrome-nav a[aria-current='page'] { background: var(--tang); color: var(--on-fill); }
+.chrome-nav a.nav-lab { background: var(--sun); color: var(--on-fill); transform: rotate(-1.5deg); }
+.chrome-nav a.nav-lab:hover { background: var(--tang); color: var(--on-fill); transform: rotate(1deg); }
 
 .chrome-tools { display: flex; gap: .4rem; align-items: center; }
 
