@@ -4,13 +4,13 @@
   "description": "Personal site of Ziad Salah (Zierax). A person in Giza who builds small things that run and writes two Arabic novels.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#edf1ff",
-  "theme_color": "#edf1ff",
+  "background_color": "#f7f1e6",
+  "theme_color": "#f7f1e6",
   "lang": "en",
   "dir": "ltr",
   "icons": [
     { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
-    { "src": "/favicon.png", "sizes": "32x32", "type": "image/png" },
-    { "src": "/ziad.jpg", "sizes": "512x512", "type": "image/jpeg" }
+    { "src": "/favicon.png", "sizes": "128x128", "type": "image/png" },
+    { "src": "/ziad-512.jpg", "sizes": "512x512", "type": "image/jpeg" }
   ]
 }
