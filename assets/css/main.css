@@ -182,6 +182,8 @@ a:hover { color: var(--grape); }
 .chrome-nav a[aria-current='page'] { background: var(--tang); color: var(--on-fill); }
 .chrome-nav a.nav-lab { background: var(--sun); color: var(--on-fill); transform: rotate(-1.5deg); }
 .chrome-nav a.nav-lab:hover { background: var(--tang); color: var(--on-fill); transform: rotate(1deg); }
+.chrome-nav a.nav-game { background: var(--mint); color: var(--on-fill); transform: rotate(1deg); }
+.chrome-nav a.nav-game:hover { background: var(--sun); color: var(--on-fill); transform: rotate(-1deg); }
 
 .chrome-tools { display: flex; gap: .4rem; align-items: center; }
 

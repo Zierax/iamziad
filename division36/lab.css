@@ -3,7 +3,7 @@
    A page that refuses the house style on purpose.
    ============================================================ */
 
-body[data-page="/division36/"] {
+body.lab-page {
   --lab-paper: #ece5d6;
   --lab-paper-2: #f7f2e7;
   --lab-ink: #15120e;
@@ -28,7 +28,7 @@ body[data-page="/division36/"] {
   line-height: 1.45;
 }
 
-html[data-theme='dark'] body[data-page="/division36/"] {
+html[data-theme='dark'] body.lab-page {
   --lab-paper: #16130f;
   --lab-paper-2: #1f1a15;
   --lab-ink: #eee6d7;
@@ -215,6 +215,18 @@ html[dir='rtl'] .doc-stamp { transform: rotate(-8deg); }
   font-family: var(--lab-px); font-size: .58rem; letter-spacing: .06em;
   color: var(--lab-muted);
 }
+
+/* the playable annex button */
+.btn-play {
+  display: inline-block;
+  font-family: var(--lab-px); font-size: .7rem; letter-spacing: .08em;
+  background: var(--lab-acid); color: #15120e;
+  border: 2px solid var(--lab-rule); padding: .5rem .85rem;
+  box-shadow: 4px 4px 0 var(--lab-accent);
+  text-decoration: none; margin: .3rem 0 .5rem;
+}
+.btn-play:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--lab-accent); color: #15120e; }
+.btn-play:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--lab-accent); }
 
 /* ---------------- caution stripe + footer ---------------- */
 

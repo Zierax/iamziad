@@ -1,0 +1,262 @@
+/* ============================================================
+   MALWARS page — the Division-36 field manual, playable.
+   Built on /assets/css/main.css + /division36/lab.css.
+   ============================================================ */
+
+/* ---------------- top bar tools ---------------- */
+
+.lab-tool-link {
+  font-family: var(--lab-px);
+  font-size: .62rem;
+  letter-spacing: .06em;
+  color: var(--lab-ink);
+  text-decoration: none;
+  border: 2px solid var(--lab-rule);
+  background: var(--lab-paper);
+  padding: .3rem .5rem;
+}
+.lab-tool-link:hover { background: var(--lab-acid); color: #15120e; }
+
+/* ---------------- the cabinet ---------------- */
+
+.cabinet {
+  border: 2px solid var(--lab-rule);
+  background: var(--lab-paper-2);
+  box-shadow: var(--lab-shadow);
+  padding: clamp(.45rem, 2vw, .9rem);
+  margin: .4rem 0 1.1rem;
+}
+
+.cab-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem .9rem;
+  padding: .15rem .15rem .55rem;
+}
+.cab-label {
+  font-family: var(--lab-px);
+  font-size: .6rem;
+  letter-spacing: .08em;
+  color: var(--lab-muted);
+}
+.cab-tools { display: flex; gap: .3rem; flex-wrap: wrap; }
+.hud-btn {
+  font-family: var(--lab-px);
+  font-size: .6rem;
+  line-height: 1;
+  background: var(--lab-paper);
+  color: var(--lab-ink);
+  border: 2px solid var(--lab-rule);
+  padding: .28rem .45rem;
+  cursor: pointer;
+}
+.hud-btn:hover { background: var(--lab-acid); color: #15120e; }
+
+.screen {
+  position: relative;
+  border: 3px solid var(--lab-rule);
+  background: #0e0c0a;
+  overflow: hidden;
+  line-height: 0;
+  touch-action: manipulation;
+}
+.screen canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+.screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .16) 0 1px, transparent 1px 3px);
+  opacity: .45;
+}
+
+/* ---------------- overlays ---------------- */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 1rem;
+  background: rgba(21, 18, 14, .8);
+  color: #eee6d7;
+  font-family: var(--lab-px);
+  line-height: 1.5;
+}
+.overlay[hidden] { display: none; }
+
+.ov-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .55rem;
+  max-width: 24rem;
+}
+.ov-kicker { margin: 0; font-size: .5rem; letter-spacing: .22em; color: #b9efc9; }
+.ov-logo {
+  margin: 0;
+  font-family: var(--lab-px);
+  font-size: clamp(1.5rem, 7vw, 2.7rem);
+  line-height: 1;
+  color: #d9ee4c;
+  text-shadow: 3px 3px 0 #c43206, 6px 6px 0 rgba(0, 0, 0, .4);
+  letter-spacing: .02em;
+}
+.ov-sub { margin: 0; font-size: .55rem; color: #cdc4b5; letter-spacing: .09em; }
+.ov-big { margin: 0; font-size: clamp(.8rem, 3.5vw, 1rem); color: #ff6b3d; letter-spacing: .06em; }
+.ov-stat { margin: 0; font-size: .6rem; color: #cdc4b5; }
+.ov-stat b { color: #d9ee4c; font-weight: 400; }
+.ov-hint { margin: .15rem 0 0; font-size: .5rem; color: #8c8174; line-height: 1.7; }
+.ov-row { display: flex; gap: .55rem; flex-wrap: wrap; justify-content: center; margin-top: .2rem; }
+
+.up-card {
+  display: inline-flex; flex-direction: column; gap: .25rem;
+  align-items: center; justify-content: center;
+  min-width: 7.2rem; max-width: 10.5rem; min-height: 3.4rem;
+  font-family: var(--lab-px); font-size: .52rem; line-height: 1.4;
+  letter-spacing: .04em;
+  background: #eee6d7; color: #15120e;
+  border: 2px solid #15120e; padding: .45rem .5rem;
+  box-shadow: 3px 3px 0 #c43206; cursor: pointer;
+}
+.up-card:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #c43206; background: #fff; }
+.up-card:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #c43206; }
+.up-card small { font-size: .4rem; color: #584f43; line-height: 1.5; }
+.up-card .up-num { color: #c43206; }
+
+.ov-rank {
+  margin: .1rem 0 0;
+  font-size: .6rem; color: #cdc4b5;
+  border: 2px solid #ff6b3d; color: #ff6b3d;
+  padding: .25rem .6rem; transform: rotate(-2deg);
+}
+.ov-rank b { font-weight: 400; font-size: .8rem; }
+.ov-bug { margin: 0; font-size: .45rem; color: #ff6b3d; letter-spacing: .04em; max-width: 18rem; }
+.ov-signed { margin: 0; font-family: var(--lab-hand); font-size: 1rem; color: #b9efc9; transform: rotate(-2deg); }
+.ov-boot { margin: .1rem 0 0; font-size: .55rem; color: #b9efc9; letter-spacing: .08em; }
+.blink { animation: ov-blink 1s steps(2) infinite; }
+@keyframes ov-blink { 50% { opacity: 0; } }
+
+.ov-btn {
+  font-family: var(--lab-px);
+  font-size: .7rem;
+  letter-spacing: .08em;
+  background: #d9ee4c;
+  color: #15120e;
+  border: 2px solid #15120e;
+  padding: .55rem 1rem;
+  box-shadow: 4px 4px 0 #c43206;
+  cursor: pointer;
+}
+.ov-btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 #c43206; }
+.ov-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #c43206; }
+.ov-btn.alt { background: #eee6d7; }
+.ov-btn.alt:hover { background: #fff; }
+
+/* ---------------- touch pad ---------------- */
+
+.pad {
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: .7rem .2rem .2rem;
+}
+.pad-move, .pad-act { display: flex; gap: .5rem; align-items: center; }
+.pad-btn {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  width: 4.2rem;
+  height: 3.3rem;
+  font-family: var(--lab-px);
+  font-size: 1rem;
+  border: 2px solid var(--lab-rule);
+  box-shadow: 0 4px 0 var(--lab-rule);
+  background: var(--lab-paper);
+  color: var(--lab-ink);
+  cursor: pointer;
+}
+.pad-btn.act { border-radius: 50%; width: 3.5rem; height: 3.5rem; }
+.pad-btn.a { background: var(--lab-acid); }
+.pad-btn.b { background: var(--lab-accent); color: #fff; }
+.pad-btn.down { transform: translateY(3px); box-shadow: 0 1px 0 var(--lab-rule); }
+
+/* ---------------- page bits ---------------- */
+
+.controls-grid { margin: .2rem 0 .4rem; }
+.controls-grid dd { font-family: var(--lab-mono); font-size: 1.08rem; }
+.kbd {
+  font-family: var(--lab-px);
+  font-size: .55rem;
+  border: 1.5px solid var(--lab-rule);
+  padding: .05rem .3rem;
+  background: var(--lab-paper-2);
+  box-shadow: 1px 1px 0 var(--lab-rule);
+  white-space: nowrap;
+}
+
+.threat-dot {
+  display: inline-block;
+  width: .6rem;
+  height: .6rem;
+  margin-inline-end: .35rem;
+  vertical-align: -1px;
+  border: 1.5px solid var(--lab-rule);
+  background: var(--lab-mint);
+}
+.threat-dot.worm { background: #b18cff; }
+.threat-dot.spy { background: #5cc0ea; }
+.threat-dot.trojan { background: #ffd166; }
+.threat-dot.ransom { background: var(--lab-accent); }
+.threat-dot.ad { background: #eee6d7; }
+.threat-dot.root { background: #22325a; }
+.mini-head {
+  font-family: var(--lab-mono); font-size: 1.25rem; font-weight: 400;
+  margin: 1rem 0 .4rem; letter-spacing: .02em;
+}
+
+.power-grid dd b { font-family: var(--lab-px); font-size: .58rem; letter-spacing: .06em; }
+.power-grid dd .tagline { color: var(--lab-muted); }
+
+@media (hover: none), (pointer: coarse), (max-width: 720px) {
+  .pad { display: flex; }
+}
+
+@media (max-width: 640px) {
+  .hud-btn { font-size: .52rem; padding: .16rem .32rem; }
+  .ov-logo { font-size: 1.35rem; text-shadow: 2px 2px 0 #c43206, 4px 4px 0 rgba(0, 0, 0, .4); }
+  .ov-inner { gap: .3rem; }
+  .ov-kicker { display: none; }
+  .ov-sub { font-size: .45rem; }
+  .ov-hint { display: none; }
+  .ov-btn { padding: .4rem .7rem; font-size: .58rem; box-shadow: 3px 3px 0 #c43206; }
+  .ov-big { font-size: .8rem; }
+  .ov-stat { font-size: .5rem; }
+}
+
+/* ---------------- fullscreen ---------------- */
+
+.screen:fullscreen {
+  background: #0e0c0a;
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.screen:fullscreen canvas {
+  width: min(100vw, calc(100vh * 384 / 208));
+  height: auto;
+}
+.screen:fullscreen .overlay { font-size: 1.4rem; }

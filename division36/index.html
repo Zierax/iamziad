@@ -16,7 +16,6 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="iamziad — Ziad Salah (Zierax), personal site">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="ar_EG">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Division-36 — the personal edition | Ziad Salah">
 <meta name="twitter:description" content="Division-36 is the independent systems lab founded by Ziad Salah (Zierax). This is the personal, unserious edition; the serious one is the portfolio.">
@@ -33,9 +32,8 @@
 <link rel="me" href="https://orcid.org/0009-0002-6813-2416">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&family=Cairo:wght@400;700;900&family=Lalezar&family=Fredoka:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap">
 <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("iam.theme")||"light")}catch(_){}</script>
-<script>try{var q=new URLSearchParams(location.search).get("lang");var s=(q==="ar"||q==="en")?q:(localStorage.getItem("iam.lang")||"en");if(s!=="ar")s="en";var h=document.documentElement;h.setAttribute("data-lang",s);h.setAttribute("lang",s);h.setAttribute("dir",s==="ar"?"rtl":"ltr")}catch(_){}</script>
 <link rel="stylesheet" href="/assets/css/main.css">
 <link rel="stylesheet" href="/division36/lab.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -119,10 +117,7 @@
       "author": {
         "@id": "https://personal.iamziad.isroot.in/#person"
       },
-      "inLanguage": [
-        "en",
-        "ar"
-      ]
+      "inLanguage": "en"
     },
     {
       "@type": "BreadcrumbList",
@@ -147,14 +142,12 @@
 </script>
 </head>
 
-<body data-page="/division36/">
-<a href="#doc" class="skip-link"><span class="lang-en">Skip to the document</span><span class="lang-ar">روح للمستند</span></a>
+<body class="lab-page" data-page="/division36/">
+<a href="#doc" class="skip-link">Skip to the document</a>
 
 <header class="lab-top">
-  <a class="lab-brand" href="/">iamziad <b>/ division-36</b> <span class="lang-en">field manual</span><span class="lang-ar">دليل ميداني</span></a>
+  <a class="lab-brand" href="/">iamziad <b>/ division-36</b> field manual</a>
   <div class="lab-tools">
-    <button data-lang-btn="en" aria-pressed="true">EN</button>
-    <button data-lang-btn="ar" aria-pressed="false">AR</button>
     <button data-theme-btn aria-label="Toggle theme">LIGHT</button>
   </div>
 </header>
@@ -170,7 +163,7 @@
         <span>INTERNAL USE ONLY</span>
       </div>
       <h1 class="doc-title">DIVISION<em>-36</em></h1>
-      <p class="doc-sub"><span class="lang-en">INDEPENDENT SYSTEMS LAB</span><span class="lang-ar">معمل أنظمة مستقل</span></p>
+      <p class="doc-sub">INDEPENDENT SYSTEMS LAB</p>
       <div class="doc-stamp" aria-hidden="true">NOT CERTIFIED<small>NO THIRD PARTY</small></div>
       <div class="doc-barcode" aria-hidden="true"></div>
       <span class="watermark" aria-hidden="true">36</span>
@@ -181,174 +174,186 @@
       <section class="doc-sec">
         <span class="sec-num">§1</span>
         <div class="sec-main">
-          <h2><span class="lang-en">PURPOSE</span><span class="lang-ar">الغرض</span></h2>
+          <h2>PURPOSE</h2>
           <p>
-            <span class="lang-en">Division-36 is an independent systems lab: mission-critical systems, security tooling, and public benchmarks. This is the personal edition of the lab site. The official one is a single paragraph on the portfolio. We respect that. We are also not above making an entire form about it.</span>
-            <span class="lang-ar">Division-36 معمل أنظمة مستقل: أنظمة حرجة، أدوات أمان، وقياسات علنية. دي النسخة الشخصية من موقع المعمل. الرسمي عبارة عن فقرة واحدة على البورتفوليو. بنحترم ده. وكمان مش فوق إننا نعمل فورم كامل عنه.</span>
+            Division-36 is an independent systems lab: mission-critical systems, security tooling, and public benchmarks. This is the personal edition of the lab site. The official one is a single paragraph on the portfolio. We respect that. We are also not above making an entire form about it.
+            
           </p>
         </div>
-        <aside class="margin-note"><span class="lang-en">the official site is one paragraph. this one has a barcode.</span><span class="lang-ar">الموقع الرسمي فقرة واحدة. ده عنده باركود.</span></aside>
+        <aside class="margin-note">the official site is one paragraph. this one has a barcode.</aside>
       </section>
 
       <section class="doc-sec">
         <span class="sec-num">§2</span>
         <div class="sec-main">
-          <h2><span class="lang-en">STAFFING &amp; GOVERNANCE</span><span class="lang-ar">الفريق والحكم</span></h2>
+          <h2>STAFFING &amp; GOVERNANCE</h2>
           <dl class="form-grid">
-            <div><dt>HEADCOUNT / الأفراد</dt><dd>1</dd></div>
-            <div><dt>CHAIRS / كراسي</dt><dd>1</dd></div>
-            <div><dt>MEETINGS / اجتماعات</dt><dd>0</dd></div>
-            <div><dt>CONSENSUS / إجماع</dt><dd class="hot"><span class="lang-en">UNANIMOUS</span><span class="lang-ar">بالإجماع</span></dd></div>
-            <div><dt>ORG CHART / الهيكل</dt><dd><span class="lang-en">A CIRCLE</span><span class="lang-ar">دايرة</span></dd></div>
+            <div><dt>HEADCOUNT</dt><dd>1</dd></div>
+            <div><dt>CHAIRS</dt><dd>1</dd></div>
+            <div><dt>MEETINGS</dt><dd>0</dd></div>
+            <div><dt>CONSENSUS</dt><dd class="hot">UNANIMOUS</dd></div>
+            <div><dt>ORG CHART</dt><dd>A CIRCLE</dd></div>
           </dl>
           <table class="lab-table">
             <thead>
               <tr>
-                <th><span class="lang-en">ROLE</span><span class="lang-ar">الدور</span></th>
-                <th><span class="lang-en">INCUMBENT</span><span class="lang-ar">الشاغل</span></th>
-                <th><span class="lang-en">STATUS</span><span class="lang-ar">الحالة</span></th>
+                <th>ROLE</th>
+                <th>INCUMBENT</th>
+                <th>STATUS</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td><span class="lang-en">Founder</span><span class="lang-ar">المؤسس</span></td><td>Ziad Salah</td><td><span class="lang-en">present</span><span class="lang-ar">موجود</span></td></tr>
-              <tr><td>CEO</td><td>Ziad Salah</td><td class="hot"><span class="lang-en">unfortunately</span><span class="lang-ar">للأسف</span></td></tr>
-              <tr><td>CTO</td><td>Ziad Salah</td><td><span class="lang-en">same guy</span><span class="lang-ar">نفس الشخص</span></td></tr>
-              <tr><td><span class="lang-en">Head of Security</span><span class="lang-ar">رئيس الأمن</span></td><td>Ziad Salah</td><td><span class="lang-en">conflict of interest</span><span class="lang-ar">تضارب مصالح</span></td></tr>
-              <tr><td><span class="lang-en">Janitor</span><span class="lang-ar">عامل النظافة</span></td><td>Ziad Salah</td><td><span class="lang-en">the chair is also the desk</span><span class="lang-ar">الكرسي هو المكتب كمان</span></td></tr>
+              <tr><td>Founder</td><td>Ziad Salah</td><td>present</td></tr>
+              <tr><td>CEO</td><td>Ziad Salah</td><td class="hot">unfortunately</td></tr>
+              <tr><td>CTO</td><td>Ziad Salah</td><td>same guy</td></tr>
+              <tr><td>Head of Security</td><td>Ziad Salah</td><td>conflict of interest</td></tr>
+              <tr><td>Janitor</td><td>Ziad Salah</td><td>the chair is also the desk</td></tr>
             </tbody>
           </table>
         </div>
-        <aside class="margin-note"><span class="lang-en">separation of duties is a mindset.</span><span class="lang-ar">فصل المهام حالة ذهنية.</span></aside>
+        <aside class="margin-note">separation of duties is a mindset.</aside>
       </section>
 
       <section class="doc-sec">
         <span class="sec-num">§3</span>
         <div class="sec-main">
-          <h2><span class="lang-en">ASSETS ON RECORD</span><span class="lang-ar">أصول مسجلة</span></h2>
+          <h2>ASSETS ON RECORD</h2>
           <table class="lab-table">
             <thead>
               <tr>
-                <th><span class="lang-en">SYSTEM</span><span class="lang-ar">النظام</span></th>
-                <th><span class="lang-en">STATUS</span><span class="lang-ar">الحالة</span></th>
-                <th><span class="lang-en">COMMENT</span><span class="lang-ar">تعليق</span></th>
+                <th>SYSTEM</th>
+                <th>STATUS</th>
+                <th>COMMENT</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td>Planck-99</td><td><span class="lang-en">exists</span><span class="lang-ar">موجود</span></td><td><span class="lang-en">physics name, non-physics behaviour</span><span class="lang-ar">اسم فيزيائي، سلوك مش فيزيائي</span></td></tr>
-              <tr><td>Z-Jail</td><td><span class="lang-en">exists</span><span class="lang-ar">موجود</span></td><td><span class="lang-en">accepted at NILES 2026. accepted, not published.</span><span class="lang-ar">مقبول في NILES 2026. مقبول، مش منشور.</span></td></tr>
-              <tr><td>Z-Privesc</td><td><span class="lang-en">exists</span><span class="lang-ar">موجود</span></td><td><span class="lang-en">next question.</span><span class="lang-ar">السؤال اللي بعده.</span></td></tr>
-              <tr><td>Axiom-WAF</td><td><span class="lang-en">exists</span><span class="lang-ar">موجود</span></td><td><span class="lang-en">a web app firewall, or a firewall for axioms</span><span class="lang-ar">فايروول لتطبيقات الويب، أو فايروول للمسلّمات</span></td></tr>
+              <tr><td>Planck-99</td><td>exists</td><td>physics name, non-physics behaviour</td></tr>
+              <tr><td>Z-Jail</td><td>exists</td><td>accepted at NILES 2026. accepted, not published.</td></tr>
+              <tr><td>Z-Privesc</td><td>exists</td><td>next question.</td></tr>
+              <tr><td>Axiom-WAF</td><td>exists</td><td>a web app firewall, or a firewall for axioms</td></tr>
             </tbody>
           </table>
-          <p><span class="lang-en">No numbers on this page. The disclaimer has tenure.</span><span class="lang-ar">مفيش أرقام في الصفحة دي. التنويه له أقدمية.</span></p>
+          <p>No numbers on this page. The disclaimer has tenure.</p>
         </div>
-        <aside class="margin-note"><span class="lang-en">four systems. one shelf. zero shelf.</span><span class="lang-ar">أربع أنظمة. رف واحد. صفر رف.</span></aside>
+        <aside class="margin-note">four systems. one shelf. zero shelf.</aside>
       </section>
 
       <section class="doc-sec">
         <span class="sec-num">§4</span>
         <div class="sec-main">
-          <h2><span class="lang-en">BENCHMARK PROTOCOL</span><span class="lang-ar">بروتوكول القياس</span></h2>
+          <h2>BENCHMARK PROTOCOL</h2>
           <div class="stamp-row">
             <span class="stamp">SELF-MEASURED</span>
             <span class="stamp">METHODOLOGY PUBLIC</span>
             <span class="stamp">NOT THIRD-PARTY CERTIFIED</span>
           </div>
           <p>
-            <span class="lang-en">The numbers are ours. We measured them. The methodology is public. A third party has not certified them, because a third party costs money and we are currently one third party short.</span>
-            <span class="lang-ar">الأرقام من عندنا. إحنا قسناها. المنهجية علنية. طرف تالت ما اعتمدهاش، لأن الطرف التالت بيكلف فلوس وإحنا حالياً ناقصين طرف تالت.</span>
+            The numbers are ours. We measured them. The methodology is public. A third party has not certified them, because a third party costs money and we are currently one third party short.
+            
           </p>
         </div>
-        <aside class="margin-note"><span class="lang-en">confidence: private.</span><span class="lang-ar">الثقة: خاصة.</span></aside>
+        <aside class="margin-note">confidence: private.</aside>
       </section>
 
       <section class="doc-sec">
         <span class="sec-num">§5</span>
         <div class="sec-main">
-          <h2><span class="lang-en">CAPITAL STATUS</span><span class="lang-ar">حالة رأس المال</span></h2>
+          <h2>CAPITAL STATUS</h2>
           <dl class="form-grid">
-            <div><dt>ROUND / الجولة</dt><dd class="hot"><span class="lang-en">OPENING</span><span class="lang-ar">بتفتح</span></dd></div>
-            <div><dt>STATUS / الحالة</dt><dd><span class="lang-en">RAISING</span><span class="lang-ar">بنجمع تمويل</span></dd></div>
-            <div><dt>LEAD INVESTOR / المستثمر الرئيسي</dt><dd><span class="lang-en">NONE ANNOUNCED</span><span class="lang-ar">مفيش معلن</span></dd></div>
-            <div><dt>DECK / العرض</dt><dd><span class="lang-en">A README AND A HANDSHAKE</span><span class="lang-ar">README ومصافحة</span></dd></div>
+            <div><dt>ROUND</dt><dd class="hot">OPENING</dd></div>
+            <div><dt>STATUS</dt><dd>RAISING</dd></div>
+            <div><dt>INVESTOR</dt><dd>NONE ANNOUNCED</dd></div>
+            <div><dt>DECK</dt><dd>A README AND A HANDSHAKE</dd></div>
           </dl>
           <p>
-            <span class="lang-en">The round is opening. We are raising. That is the entire update. If you ask for a valuation, we will point at the barcode.</span>
-            <span class="lang-ar">الجولة بتفتح. بنجمع تمويل. ده كل التحديث. لو سألت عن التقييم، هنشاور على الباركود.</span>
+            The round is opening. We are raising. That is the entire update. If you ask for a valuation, we will point at the barcode.
+            
           </p>
         </div>
-        <aside class="margin-note"><span class="lang-en">please do not ask about the cap table. it is one name.</span><span class="lang-ar">من فضلك متسألش عن الـ cap table. اسم واحد.</span></aside>
+        <aside class="margin-note">please do not ask about the cap table. it is one name.</aside>
       </section>
 
       <section class="doc-sec">
         <span class="sec-num">§6</span>
         <div class="sec-main">
-          <h2><span class="lang-en">RISK REGISTER</span><span class="lang-ar">سجل المخاطر</span></h2>
+          <h2>RISK REGISTER</h2>
           <table class="lab-table">
             <thead>
               <tr>
-                <th><span class="lang-en">RISK</span><span class="lang-ar">الخطر</span></th>
-                <th><span class="lang-en">SEVERITY</span><span class="lang-ar">الخطورة</span></th>
-                <th><span class="lang-en">MITIGATION</span><span class="lang-ar">التخفيف</span></th>
+                <th>RISK</th>
+                <th>SEVERITY</th>
+                <th>MITIGATION</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td><span class="lang-en">founder is also the intern</span><span class="lang-ar">المؤسس هو المتدرب</span></td><td><span class="lang-en">high</span><span class="lang-ar">عالي</span></td><td><span class="lang-en">he checks his own work</span><span class="lang-ar">بيراجع شغله بنفسه</span></td></tr>
-              <tr><td><span class="lang-en">benchmarks are self-measured</span><span class="lang-ar">القياسات من عندنا</span></td><td><span class="lang-en">known</span><span class="lang-ar">معلوم</span></td><td><span class="lang-en">it is in the footer</span><span class="lang-ar">مكتوبة في الفوتر</span></td></tr>
-              <tr><td><span class="lang-en">one chair</span><span class="lang-ar">كرسي واحد</span></td><td class="hot"><span class="lang-en">critical</span><span class="lang-ar">حرج</span></td><td><span class="lang-en">standing</span><span class="lang-ar">الوقوف</span></td></tr>
-              <tr><td><span class="lang-en">vibes</span><span class="lang-ar">الفايبز</span></td><td><span class="lang-en">load-bearing</span><span class="lang-ar">حاملة للحمل</span></td><td><span class="lang-en">none</span><span class="lang-ar">مفيش</span></td></tr>
-              <tr><td><span class="lang-en">scope creep</span><span class="lang-ar">الزحف في النطاق</span></td><td><span class="lang-en">certain</span><span class="lang-ar">مؤكد</span></td><td><span class="lang-en">this page</span><span class="lang-ar">الصفحة دي</span></td></tr>
+              <tr><td>founder is also the intern</td><td>high</td><td>he checks his own work</td></tr>
+              <tr><td>benchmarks are self-measured</td><td>known</td><td>it is in the footer</td></tr>
+              <tr><td>one chair</td><td class="hot">critical</td><td>standing</td></tr>
+              <tr><td>vibes</td><td>load-bearing</td><td>none</td></tr>
+              <tr><td>scope creep</td><td>certain</td><td>this page</td></tr>
             </tbody>
           </table>
         </div>
-        <aside class="margin-note"><span class="lang-en">the register is the mirror.</span><span class="lang-ar">السجل هو المراية.</span></aside>
+        <aside class="margin-note">the register is the mirror.</aside>
       </section>
 
       <section class="doc-sec">
         <span class="sec-num">§7</span>
         <div class="sec-main">
-          <h2><span class="lang-en">APPROVALS</span><span class="lang-ar">الاعتمادات</span></h2>
+          <h2>APPROVALS</h2>
           <p>
-            <span class="lang-en">Approved by the founder. Reviewed by the founder. Rejected by the founder, on Tuesdays.</span>
-            <span class="lang-ar">معتمد من المؤسس. مراجع من المؤسس. مرفوض من المؤسس، أيام الثلاثاء.</span>
+            Approved by the founder. Reviewed by the founder. Rejected by the founder, on Tuesdays.
+            
           </p>
           <ul class="checklist">
-            <li class="done"><span class="lang-en">shipped</span><span class="lang-ar">اتشحن</span></li>
-            <li class="done"><span class="lang-en">documented</span><span class="lang-ar">اتوثق</span></li>
-            <li><span class="lang-en">certified</span><span class="lang-ar">معتمد</span></li>
-            <li><span class="lang-en">funded (see §5)</span><span class="lang-ar">ممول (شوف §٥)</span></li>
-            <li><span class="lang-en">hiring</span><span class="lang-ar">بيوظ</span></li>
+            <li class="done">shipped</li>
+            <li class="done">documented</li>
+            <li>certified</li>
+            <li>funded (see §5)</li>
+            <li>hiring</li>
           </ul>
           <span class="signature" aria-hidden="true">Ziad</span>
           <div class="sig-line">
-            <span>SIGNATURE / توقيع</span>
-            <span>DATE / تاريخ: 2026</span>
-            <span>WITNESS / شاهد: <span class="redact">none</span></span>
+            <span>SIGNATURE</span>
+            <span>DATE: 2026</span>
+            <span>WITNESS: <span class="redact">none</span></span>
           </div>
         </div>
-        <aside class="margin-note"><span class="lang-en">the redaction is the joke. there is nothing under it.</span><span class="lang-ar">الحجب هو النكتة. مفيش تحته حاجة.</span></aside>
+        <aside class="margin-note">the redaction is the joke. there is nothing under it.</aside>
       </section>
 
       <section class="doc-sec">
         <span class="sec-num">§8</span>
         <div class="sec-main">
-          <h2><span class="lang-en">REVISION HISTORY</span><span class="lang-ar">تاريخ التعديلات</span></h2>
+          <h2>REVISION HISTORY</h2>
           <table class="lab-table">
             <thead>
               <tr>
                 <th>REV</th>
-                <th><span class="lang-en">CHANGE</span><span class="lang-ar">التغيير</span></th>
-                <th><span class="lang-en">MOOD</span><span class="lang-ar">المزاج</span></th>
+                <th>CHANGE</th>
+                <th>MOOD</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td>01</td><td><span class="lang-en">built the site</span><span class="lang-ar">بنى الموقع</span></td><td><span class="lang-en">optimistic</span><span class="lang-ar">متفائل</span></td></tr>
-              <tr><td>02</td><td><span class="lang-en">made it sarcastic</span><span class="lang-ar">خلاه ساخر</span></td><td><span class="lang-en">better</span><span class="lang-ar">أحسن</span></td></tr>
-              <tr><td>03</td><td><span class="lang-en">gave it its own design</span><span class="lang-ar">عمله تصميم لوحده</span></td><td><span class="lang-en">unsupervised</span><span class="lang-ar">بدون إشراف</span></td></tr>
+              <tr><td>01</td><td>built the site</td><td>optimistic</td></tr>
+              <tr><td>02</td><td>made it sarcastic</td><td>better</td></tr>
+              <tr><td>03</td><td>gave it its own design</td><td>unsupervised</td></tr>
             </tbody>
           </table>
         </div>
-        <aside class="margin-note"><span class="lang-en">v4 is a threat.</span><span class="lang-ar">النسخة ٤ تهديد.</span></aside>
+        <aside class="margin-note">v4 is a threat.</aside>
+      </section>
+
+      <section class="doc-sec">
+        <span class="sec-num">§9</span>
+        <div class="sec-main">
+          <h2>PLAYABLE ANNEX</h2>
+          <p>
+            The malware has been given a face, a platformer, and a boss with eight hit points. It is called MALWARS. The hero is the founder. The enemies are metaphors. The jump has coyote time because we are professionals.
+          </p>
+          <a class="btn-play" href="/divisiongame/">▶ OPEN MALWARS</a>
+        </div>
+        <aside class="margin-note">the audit is the game.</aside>
       </section>
 
     </div>
@@ -356,7 +361,7 @@
     <div class="caution" aria-hidden="true"></div>
 
     <footer class="doc-foot">
-      <p class="doc-foot-label"><span class="lang-en">EXTERNAL REFERENCES / DISTRIBUTION</span><span class="lang-ar">مراجع خارجية / توزيع</span></p>
+      <p class="doc-foot-label">EXTERNAL REFERENCES / DISTRIBUTION</p>
       <nav class="doc-links" aria-label="Elsewhere">
         <a href="https://ziad-portfolio-six.vercel.app/" target="_blank" rel="noopener noreferrer">Portfolio / research dossier</a>
         <a href="https://github.com/Zierax" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -373,6 +378,24 @@
   </article>
 </div>
 
-<script src="/assets/js/app.js"></script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const btn = document.querySelector('[data-theme-btn]');
+  const label = () => {
+    if (!btn) return;
+    const dark = root.getAttribute('data-theme') === 'dark';
+    btn.textContent = dark ? 'LIGHT' : 'DARK';
+    btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  };
+  label();
+  if (btn) btn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('iam.theme', next); } catch (_) {}
+    label();
+  });
+})();
+</script>
 </body>
 </html>
