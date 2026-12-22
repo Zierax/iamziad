@@ -81,6 +81,7 @@
     cmd: null,
     glitch: 0,
     poundWave: null,
+    coffee: 0,
     banner: null,
     up: null,
     upCount: {},
@@ -219,6 +220,7 @@
     game.dataGot = 0;
     game.cmd = null;
     game.glitch = 0;
+    game.coffee = 0;
     let spawn = { x: 40, bottom: 176 };
 
     for (let r = 0; r < ROWS; r++) {
@@ -246,6 +248,7 @@
           case 'U': game.ents.push({ type: 'patch', x: x + 1, y: y + 1, w: 14, h: 14, t: 0, vy: 0 }); break;
           case 'F': game.ents.push({ type: 'firewall', x: x + 1, y: y + 1, w: 14, h: 14, t: 0, vy: 0 }); break;
           case 'H': game.ents.push({ type: 'heart', x: x + 2, y: y + 3, w: 12, h: 10, t: 0, vy: 0 }); break;
+          case 'C': game.ents.push({ type: 'coffee', x: x + 2, y: y + 1, w: 12, h: 14, t: 0 }); break;
           case 'E': game.ents.push({ type: 'door', x: x - 1, y: (r + 1) * T - 32, w: 18, h: 32, t: 0 }); break;
           case 'K': game.ents.push({ type: 'checkpoint', x: x, y: (r + 1) * T - 30, w: 16, h: 30, on: false }); break;
           case 'h': game.ents.push({ type: 'platform', x: x - 8, y: y, w: 32, h: 6, baseX: x - 8, baseY: y, dir: 1, axis: 'x', range: 40, speed: 0.55, oldX: x - 8, oldY: y }); break;
@@ -284,7 +287,10 @@
       wallDir: 0,
       wallLock: 0,
       pound: false,
-      poundCd: 0
+      poundCd: 0,
+      chain: 0,
+      sqX: 1,
+      sqY: 1
     };
     game.camX = clamp(game.player.x - W / 2, 0, Math.max(0, game.level.wpx - W));
     game.banner = { text: `SECTOR ${String(idx + 1).padStart(2, '0')} // ${def.name}${game.ng ? ' · NG+' + game.ng : ''}`, sub: def.sub, t: 170 };
@@ -525,7 +531,10 @@
       if (dir && p.wallLock <= 0) {
         p.facing = dir;
         p.vx += dir * (p.onGround ? ACCEL : AIR_ACCEL);
-        if (p.keepVx <= 0) p.vx = clamp(p.vx, -RUN * game.up.speed, RUN * game.up.speed);
+        if (p.keepVx <= 0) {
+          const boost = game.coffee > 0 ? 1.25 : 1;
+          p.vx = clamp(p.vx, -RUN * game.up.speed * boost, RUN * game.up.speed * boost);
+        }
       } else if (p.onGround) {
         p.vx = approach(p.vx, 0, FRICTION);
       } else {
@@ -588,6 +597,7 @@
             p.buffer = 0;
             p.coyote = 0;
             p.onGround = false;
+            p.sqX = 0.82; p.sqY = 1.18;
             A.sfx.jump();
             burst(p.x + p.w / 2, p.y + p.h, 'rgba(238,230,215,.55)', 4, 0.7);
           }
@@ -657,7 +667,13 @@
       else if (bch === '<') push(p, -0.9);
     }
 
-    if (p.onGround && wasAir && preVy > 3) burst(p.x + p.w / 2, p.y + p.h, 'rgba(238,230,215,.4)', 5, 1);
+    if (p.onGround && wasAir && preVy > 3) {
+      burst(p.x + p.w / 2, p.y + p.h, 'rgba(238,230,215,.4)', 5, 1);
+      p.sqX = 1.22; p.sqY = 0.78;
+    }
+    if (p.onGround) p.chain = 0;
+    p.sqX += (1 - p.sqX) * 0.2;
+    p.sqY += (1 - p.sqY) * 0.2;
     if (p.onGround && Math.abs(p.vx) > 2 && game.frame % 6 === 0) burst(p.x + p.w / 2, p.y + p.h, 'rgba(238,230,215,.25)', 1, 0.5);
 
     p.walkT += Math.abs(p.vx);
@@ -684,6 +700,12 @@
           break;
         }
         case 'patch': e.dead = true; gainPower(1); break;
+        case 'coffee':
+          e.dead = true;
+          game.coffee = 600;
+          A.sfx.power();
+          floatText(e.x + e.w / 2, e.y, '> espresso', '#ffd166');
+          break;
         case 'firewall': e.dead = true; gainPower(2); break;
         case 'heart':
           e.dead = true;
@@ -735,7 +757,7 @@
 
     p.fireCd = Math.max(0, p.fireCd - 1);
     if (input.fire && game.power === 2 && p.fireCd === 0) {
-      p.fireCd = game.up.fireCd;
+      p.fireCd = game.coffee > 0 ? Math.max(4, Math.floor(game.up.fireCd / 2)) : game.up.fireCd;
       const bx = p.x + p.w / 2 + p.facing * 10;
       game.bolts.push({ x: bx, y: p.y + 8, w: 9, h: 5, vx: p.facing * 5.2, t: 0, pierce: game.up.pierce });
       if (game.up.double) game.bolts.push({ x: bx, y: p.y + 2, w: 9, h: 5, vx: p.facing * 5.2, t: 0, pierce: game.up.pierce });
@@ -774,6 +796,7 @@
   function killEnemy(e) {
     if (e.dead) return;
     e.dead = true;
+    game.ents.push({ type: 'corpse', sprite: e.type, x: e.x, y: e.y, w: e.w, h: e.h, life: 12, dir: e.dir });
     addStyle(2);
     const val = addScore(e.spec.score);
     floatText(e.x + e.w / 2, e.y, '+' + val, '#eee6d7');
@@ -795,8 +818,15 @@
       e.hp--;
       p.vy = -game.up.bounce;
       p.y = e.y - p.h;
+      p.sqX = 0.85; p.sqY = 1.15;
+      p.chain++;
       A.sfx.stomp();
       game.freeze = Math.max(game.freeze, 2);
+      if (p.chain >= 2) {
+        const bonus = addScore(50 * p.chain);
+        floatText(p.x + p.w / 2, p.y - 6, 'CHAIN x' + p.chain + ' +' + bonus, '#5cc0ea');
+        A.sfx.coin(p.chain + 2);
+      }
       const col = { virus: '#86dba6', worm: '#b18cff', trojan: '#ffd166', adware: '#eee6d7', spy: '#5cc0ea' }[e.type] || '#eee6d7';
       burst(e.x + e.w / 2, e.y, col, 8, 1.4);
       if (e.hp <= 0) killEnemy(e);
@@ -909,6 +939,9 @@
           break;
         case 'taunt':
           if (e.t > 140) e.dead = true;
+          break;
+        case 'corpse':
+          if (--e.life <= 0) e.dead = true;
           break;
         case 'platform':
           e.oldX = e.x;
@@ -1336,6 +1369,7 @@
 
     game.runTime++;
     if (game.cmd) { game.cmd.t--; if (game.cmd.t <= 0) game.cmd = null; }
+    if (game.coffee > 0) game.coffee--;
     if (game.styleT > 0) game.styleT--;
     else if (game.style > 0 && game.frame % 30 === 0) {
       game.style = Math.max(0, game.style - 1);
@@ -1705,6 +1739,12 @@
           S.draw(ctx, 'chip', Math.floor(e.t / 10), e.x + e.w / 2, e.y + e.h + Math.sin(e.t / 14) * 2);
           break;
         }
+        case 'corpse':
+          S.draw(ctx, e.sprite, 0, e.x + e.w / 2, e.y + e.h, e.dir < 0, 1, { x: 1.25, y: 0.35 });
+          break;
+        case 'coffee':
+          S.draw(ctx, 'coffee', 0, e.x + e.w / 2, e.y + e.h + Math.sin(e.t / 20) * 1.5);
+          break;
         case 'lock': {
           if (e.flash > 0 && Math.floor(e.flash / 4) % 2 === 0) break;
           const bob = Math.sin(e.t * 0.08) * 2;
@@ -1798,7 +1838,7 @@
       frame = Math.floor(game.frame / 40) % 2;
     }
     if (big && game.power === 2 && input.fire && p.fireCd > 8) name = 'hero_big_shoot';
-    S.draw(ctx, name, frame, p.x + p.w / 2, p.y + p.h, p.facing < 0);
+    S.draw(ctx, name, frame, p.x + p.w / 2, p.y + p.h, p.facing < 0, 1, { x: p.sqX, y: p.sqY });
     if (cmdActive('sudo')) {
       ctx.strokeStyle = `rgba(217,238,76,${0.4 + 0.35 * Math.sin(game.frame * 0.2)})`;
       ctx.lineWidth = 1;
@@ -1931,6 +1971,15 @@
       ctx.fillRect(6, 22, 34, 3);
       ctx.fillStyle = '#5cc0ea';
       ctx.fillRect(6, 22, 34 * clamp(1 - pl.dashCd / 40, 0, 1), 3);
+    }
+    if (game.coffee > 0) {
+      ctx.fillStyle = '#ffd166';
+      ctx.fillRect(46, 20, 6, 5);
+      ctx.fillRect(52, 21, 2, 2);
+      ctx.fillStyle = 'rgba(255,209,102,.25)';
+      ctx.fillRect(57, 22, 26, 3);
+      ctx.fillStyle = '#ffd166';
+      ctx.fillRect(57, 22, 26 * clamp(game.coffee / 600, 0, 1), 3);
     }
 
     ctx.textAlign = 'right';

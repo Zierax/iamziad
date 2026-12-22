@@ -723,6 +723,23 @@
     '##########'
   ];
 
+
+  CHUNKS.coffeeC = [
+    '----------',
+    '----------',
+    '----------',
+    '----------',
+    '----------',
+    '----------',
+    '----------',
+    '----------',
+    '----------',
+    '----C-----',
+    '----------',
+    '##########',
+    '##########'
+  ];
+
   CHUNKS.arenaL = [
     'G---------',
     'G---------',
@@ -901,7 +918,7 @@
       name: 'REGISTRY',
       sub: 'FORM 36-G · SECTOR 02 · EVERYTHING IS A KEY',
       theme: 1,
-      chunks: ['start', 'spikes', 'worm', 'moving', 'plat', 'crates', 'spy', 'powerF', 'trojan', 'gap3', 'checkpoint', 'cmd4', 'hidden', 'highChips', 'spikeRun', 'phishArc', 'moving', 'worm', 'heartPlat', 'gap4', 'trojan', 'exit', 'wallEnd']
+      chunks: ['start', 'spikes', 'worm', 'moving', 'plat', 'crates', 'coffeeC', 'spy', 'powerF', 'trojan', 'gap3', 'checkpoint', 'cmd4', 'hidden', 'highChips', 'spikeRun', 'phishArc', 'moving', 'worm', 'heartPlat', 'gap4', 'trojan', 'exit', 'wallEnd']
     },
     {
       id: 'network',
@@ -915,7 +932,7 @@
       name: 'USERLAND',
       sub: 'FORM 36-G · SECTOR 04 · EVERYTHING RUNS AS SOMEONE',
       theme: 3,
-      chunks: ['start', 'adwareC', 'gauntlet', 'plat', 'powerU', 'worm', 'movingX2', 'checkpoint', 'shaft', 'corrupt', 'crates', 'trojan', 'belts', 'lasers', 'dashGap', 'spikeRun', 'heartPlat', 'ceilSpikes', 'spy', 'gap3', 'adwareC', 'exit', 'wallEnd']
+      chunks: ['start', 'adwareC', 'gauntlet', 'plat', 'powerU', 'worm', 'movingX2', 'checkpoint', 'coffeeC', 'shaft', 'corrupt', 'crates', 'trojan', 'belts', 'lasers', 'dashGap', 'spikeRun', 'heartPlat', 'ceilSpikes', 'spy', 'gap3', 'adwareC', 'exit', 'wallEnd']
     },
     {
       id: 'kernel',
@@ -929,7 +946,7 @@
       name: 'DEVICE',
       sub: 'FORM 36-G · SECTOR 06 · THE HARDWARE HAS OPINIONS',
       theme: 5,
-      chunks: ['start', 'rootkitC', 'lasers', 'tower3', 'spy', 'gap4', 'checkpoint', 'powerF', 'movingX2', 'gauntlet', 'shaft', 'wallChimney', 'doublePlat', 'worm', 'laserHall', 'corrupt', 'dashGap', 'heartC', 'gauntlet2', 'adwareC', 'gap4', 'trojan', 'moving', 'spikeRun', 'exit', 'wallEnd']
+      chunks: ['start', 'rootkitC', 'lasers', 'tower3', 'spy', 'gap4', 'checkpoint', 'powerF', 'movingX2', 'gauntlet', 'shaft', 'wallChimney', 'doublePlat', 'worm', 'coffeeC', 'laserHall', 'corrupt', 'dashGap', 'heartC', 'gauntlet2', 'adwareC', 'gap4', 'trojan', 'moving', 'spikeRun', 'exit', 'wallEnd']
     },
     {
       id: 'root',

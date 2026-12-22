@@ -592,6 +592,23 @@
     '...kk...'
   ]];
 
+  ART.coffee = [[
+    '............',
+    '...w....w...',
+    '....w..w....',
+    '...w....w...',
+    '............',
+    'kkkkkkkkkkkk',
+    'kwwwwwwwwwwk',
+    'kwwwwwwwwwwk',
+    'kwddddddddwk',
+    'kwwwwwwwwwwk',
+    '.kwwwwwwwwk.',
+    '..kkkkkkkk..',
+    '..kkkkkkkk..',
+    '............'
+  ]];
+
   ART.heart = [[
     '..rr...rr..',
     '.rrrr.rrrrr',
@@ -806,19 +823,17 @@
   }
 
   /* draw anchored bottom-centre; flip mirrors around the anchor */
-  function draw(ctx, name, frame, cx, by, flip = false, scale = 1) {
+  function draw(ctx, name, frame, cx, by, flip = false, scale = 1, sq = null) {
     const c = raster(name, Math.floor(frame), scale);
-    const x = Math.round(cx - c.width / 2);
-    const y = Math.round(by - c.height);
-    if (flip) {
-      ctx.save();
-      ctx.translate(x + c.width, y);
-      ctx.scale(-1, 1);
-      ctx.drawImage(c, 0, 0);
-      ctx.restore();
-    } else {
-      ctx.drawImage(c, x, y);
+    if (!sq && !flip) {
+      ctx.drawImage(c, Math.round(cx - c.width / 2), Math.round(by - c.height));
+      return;
     }
+    ctx.save();
+    ctx.translate(Math.round(cx), Math.round(by));
+    ctx.scale((sq ? sq.x : 1) * (flip ? -1 : 1), sq ? sq.y : 1);
+    ctx.drawImage(c, -Math.round(c.width / 2), -c.height);
+    ctx.restore();
   }
 
   MALWARS.SPRITES = { PAL, ART, draw, size };
