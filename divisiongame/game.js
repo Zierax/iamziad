@@ -50,6 +50,8 @@
     { glyph: '{}[]<>', accent: '#ffd166', wm: '04', sky: '#1a150c' },
     { glyph: '!@#%^&*;', accent: '#ff6b3d', wm: '05', sky: '#1a0f0a' },
     { glyph: '()[]{}', accent: '#f472b6', wm: '06', sky: '#180d15' },
+    { glyph: '<>{}()', accent: '#4fd1c5', wm: '07', sky: '#0b1919' },
+    { glyph: '0x1F', accent: '#e0b53c', wm: '08', sky: '#191408' },
     { glyph: '0101XX36', accent: '#d9ee4c', wm: '36', sky: '#141407' }
   ];
 
@@ -82,6 +84,7 @@
     glitch: 0,
     poundWave: null,
     coffee: 0,
+    chaseWall: null,
     banner: null,
     up: null,
     upCount: {},
@@ -99,7 +102,7 @@
     blocks: [],
     parts: [],
     boss: null,
-    arena: { gateCol: -1, startX: 0, active: false, warn: 0 }
+    arena: { gateCol: -1, gateCol2: -1, startX: 0, active: false, cleared: false, warn: 0 }
   };
 
   /* ---------------- tiles ---------------- */
@@ -114,7 +117,7 @@
     const ch = tileAt(c, r);
     if (ch === '#' || ch === '>' || ch === '<') return true;
     if (ch === '?') return corruptSolid();
-    if (ch === 'G') return game.arena.active;
+    if (ch === 'G') return game.arena.active && !game.arena.cleared;
     return false;
   }
 
@@ -210,7 +213,7 @@
     game.darts = [];
     game.blocks = [];
     game.boss = null;
-    game.arena = { gateCol: -1, startX: 0, active: false, warn: 0 };
+    game.arena = { gateCol: -1, gateCol2: -1, startX: 0, active: false, cleared: false, warn: 0 };
     game.checkpoint = opts.checkpoint || null;
     game.power = opts.power || 0;
     game.hearts = opts.hearts || 3;
@@ -221,12 +224,18 @@
     game.cmd = null;
     game.glitch = 0;
     game.coffee = 0;
+    game.poundWave = null;
+    game.chaseWall = null;
     let spawn = { x: 40, bottom: 176 };
 
     for (let r = 0; r < ROWS; r++) {
       for (let c = 0; c < game.level.width; c++) {
         const ch = game.level.tiles[r][c];
-        if (ch === 'G') { game.arena.gateCol = c; continue; }
+        if (ch === 'G') {
+          if (game.arena.gateCol < 0 || c < game.arena.gateCol) game.arena.gateCol = c;
+          if (c > game.arena.gateCol2) game.arena.gateCol2 = c;
+          continue;
+        }
         if (ch === '-' || ch === '#' || ch === '=' || ch === '^' || ch === 'V' || ch === '>' || ch === '<' || ch === '%' || ch === 'B' || ch === '?') continue;
         game.level.tiles[r][c] = '-';
         const x = c * T;
@@ -249,6 +258,7 @@
           case 'F': game.ents.push({ type: 'firewall', x: x + 1, y: y + 1, w: 14, h: 14, t: 0, vy: 0 }); break;
           case 'H': game.ents.push({ type: 'heart', x: x + 2, y: y + 3, w: 12, h: 10, t: 0, vy: 0 }); break;
           case 'C': game.ents.push({ type: 'coffee', x: x + 2, y: y + 1, w: 12, h: 14, t: 0 }); break;
+          case 'W': game.ents.push({ type: 'chaseTrigger', x: x + 2, y: y + 2, w: 12, h: 12, t: 0 }); break;
           case 'E': game.ents.push({ type: 'door', x: x - 1, y: (r + 1) * T - 32, w: 18, h: 32, t: 0 }); break;
           case 'K': game.ents.push({ type: 'checkpoint', x: x, y: (r + 1) * T - 30, w: 16, h: 30, on: false }); break;
           case 'h': game.ents.push({ type: 'platform', x: x - 8, y: y, w: 32, h: 6, baseX: x - 8, baseY: y, dir: 1, axis: 'x', range: 40, speed: 0.55, oldX: x - 8, oldY: y }); break;
@@ -306,7 +316,7 @@
       rootkit: { w: 14, h: 13, speed: 1.2, hp: 2, score: 300 },
       bit: { w: 8, h: 5, speed: 1.5, hp: 1, score: 50 }
     }[type];
-    const diff = 1 + game.sector * 0.07 + (game.ng || 0) * 0.15;
+    const diff = 1.12 + game.sector * 0.07 + (game.ng || 0) * 0.15;
     spec.speed *= diff;
     return {
       type, spec,
@@ -700,6 +710,15 @@
           break;
         }
         case 'patch': e.dead = true; gainPower(1); break;
+        case 'chaseTrigger':
+          e.dead = true;
+          if (!game.chaseWall) {
+            game.chaseWall = { x: game.player.x - 90, t: 0 };
+            A.sfx.bossHit();
+            addShake(4);
+            floatText(game.player.x, game.player.y - 10, 'CORRUPTION SPREADING', '#ff6b3d');
+          }
+          break;
         case 'coffee':
           e.dead = true;
           game.coffee = 600;
@@ -904,6 +923,7 @@
     p.vx = 0;
     p.vy = 0;
     p.invuln = 90;
+    game.chaseWall = null;
   }
 
   /* ---------------- entities ---------------- */
@@ -1068,13 +1088,20 @@
 
   function spawnBoss() {
     const a = game.arena;
+    const mini = game.level.def.boss === 'mini';
     const x = clamp(a.startX + W / 2 - 20, a.startX + 30, game.level.wpx - 60);
+    const hp = mini ? 6 : 10 + 3 * (game.ng || 0);
     game.boss = {
-      type: 'boss', x, y: -70, w: 38, h: 34,
+      type: 'boss', x, y: -70,
+      w: mini ? 28 : 38, h: mini ? 38 : 34,
       vx: 0, vy: 0, onGround: false,
-      hp: 10 + 3 * (game.ng || 0), maxHp: 10 + 3 * (game.ng || 0),
+      hp, maxHp: hp,
       state: 'drop', timer: 0, invuln: 0,
-      facing: -1, hops: 0, phase: 1, deadTimer: 0, heartDropped: false
+      facing: -1, hops: 0, phase: 1, deadTimer: 0, heartDropped: false,
+      mini,
+      sprite: mini ? 'rootkit' : 'boss',
+      scale: mini ? 3 : 2,
+      tauntT: 300
     };
   }
 
@@ -1087,7 +1114,14 @@
 
     if (b.state === 'dead') {
       b.deadTimer--;
-      if (b.deadTimer <= 0) win();
+      if (b.deadTimer <= 0) {
+        if (b.mini) {
+          game.boss = null;
+          A.playMusic('s' + (game.sector + 1));
+        } else {
+          win();
+        }
+      }
       return;
     }
 
@@ -1111,15 +1145,15 @@
           b.vx = 0;
           addShake(3);
           burst(b.x + b.w / 2, b.y + b.h, '#c43206', 8, 1.8);
-          if (b.phase === 2) spawnEncrypted();
+          if (!b.mini && b.phase >= 2) spawnEncrypted();
           b.hops++;
-          if (b.hops % (b.phase === 3 ? 1 : b.phase === 2 ? 2 : 3) === 0) bossVolley();
+          if (b.hops % (b.mini ? 2 : b.phase === 3 ? 1 : b.phase === 2 ? 2 : 3) === 0) bossVolley();
         }
       }
     } else if (b.state === 'stun') {
-      if (b.timer > (b.phase === 3 ? 22 : b.phase === 2 ? 34 : 50)) { b.state = 'idle'; b.timer = 0; }
+      if (b.timer > (b.mini ? 26 : b.phase === 3 ? 22 : b.phase === 2 ? 34 : 50)) { b.state = 'idle'; b.timer = 0; }
     } else if (b.state === 'idle') {
-      const wait = b.phase === 3 ? 20 : b.phase === 2 ? 34 : 60;
+      const wait = b.mini ? 30 : b.phase === 3 ? 20 : b.phase === 2 ? 34 : 60;
       if (b.timer > wait) {
         b.state = 'hop';
         b.vy = -6.2;
@@ -1142,10 +1176,12 @@
         b.heartDropped = true;
         game.ents.push({ type: 'heart', x: b.x + b.w / 2 - 6, y: b.y - 20, w: 12, h: 10, t: 0, vy: 0 });
       }
-      const ly = 6 * T;
-      game.ents.push({ type: 'lock', x: game.arena.startX + 40, y: ly, w: 14, h: 14, hp: 2, t: 0, flash: 0 });
-      game.ents.push({ type: 'lock', x: game.arena.startX + W - 60, y: ly, w: 14, h: 14, hp: 2, t: 0, flash: 0 });
-      floatText(b.x + b.w / 2, b.y, 'ENCRYPTION KEYS EXPOSED', '#d9ee4c');
+      if (!b.mini) {
+        const ly = 6 * T;
+        game.ents.push({ type: 'lock', x: game.arena.startX + 40, y: ly, w: 14, h: 14, hp: 2, t: 0, flash: 0 });
+        game.ents.push({ type: 'lock', x: game.arena.startX + W - 60, y: ly, w: 14, h: 14, hp: 2, t: 0, flash: 0 });
+        floatText(b.x + b.w / 2, b.y, 'ENCRYPTION KEYS EXPOSED', '#d9ee4c');
+      }
       A.sfx.bossHit();
     }
 
@@ -1218,6 +1254,11 @@
     burst(b.x + b.w / 2, b.y + b.h / 2, '#eee6d7', 24, 2.4);
     game.darts = [];
     game.blocks = [];
+    if (b.mini) {
+      game.arena.cleared = true;
+      game.ents.push({ type: 'heart', x: b.x + b.w / 2 - 6, y: b.y + 12, w: 12, h: 10, t: 0, vy: 0 });
+      floatText(b.x + b.w / 2, b.y, 'PROCESS TERMINATED', '#d9ee4c');
+    }
   }
 
   /* ---------------- projectiles ---------------- */
@@ -1315,6 +1356,31 @@
 
   /* ---------------- camera / arena ---------------- */
 
+  function updateChase() {
+    const cw = game.chaseWall;
+    if (!cw) return;
+    cw.t++;
+    cw.x += 1.5;
+    if (cw.t % 5 === 0) burst(cw.x + 8 + Math.random() * 18, Math.random() * H, Math.random() < 0.5 ? '#ff6b3d' : '#b18cff', 1, 1);
+    if (overlap({ x: cw.x, y: 0, w: 26, h: H }, game.player)) hurtPlayer(cw.x + 60);
+    if (cw.x > game.level.wpx) game.chaseWall = null;
+  }
+
+  function drawChase() {
+    const cw = game.chaseWall;
+    if (!cw) return;
+    const x = Math.round(cw.x);
+    ctx.fillStyle = 'rgba(196,50,6,.3)';
+    ctx.fillRect(x, 0, 26, H);
+    for (let i = 0; i < 16; i++) {
+      const h = hash(i + Math.floor(game.frame / 3));
+      ctx.fillStyle = h < 0.5 ? 'rgba(255,107,61,.6)' : 'rgba(177,140,255,.45)';
+      ctx.fillRect(x + 2 + h * 20, (h * 977) % H, 3 + h * 4, 2 + h * 5);
+    }
+    ctx.fillStyle = '#ff6b3d';
+    ctx.fillRect(x + 25, 0, 1, H);
+  }
+
   function updateCamera() {
     const a = game.arena;
     const p = game.player;
@@ -1384,6 +1450,7 @@
     updateTexts();
     updateCamera();
     updateArena();
+    updateChase();
     input.jumpPressed = false;
     input.dashPressed = false;
   }
@@ -1851,10 +1918,11 @@
     if (!b) return;
     if (b.invuln > 0 && Math.floor(b.invuln / 4) % 2 === 0) return;
     let frame = 0;
-    if (b.phase === 3) frame = Math.floor(game.frame / 6) % 3;
+    if (b.mini) frame = Math.floor(game.frame / 10) % 2;
+    else if (b.phase === 3) frame = Math.floor(game.frame / 6) % 3;
     else if (b.phase === 2) frame = 1;
     else if (b.state === 'idle' && b.timer > 60) frame = 2;
-    S.draw(ctx, 'boss', frame, b.x + b.w / 2, b.y + b.h, b.facing < 0, 2);
+    S.draw(ctx, b.sprite, frame, b.x + b.w / 2, b.y + b.h, b.facing < 0, b.scale);
   }
 
   function drawProjectiles() {
@@ -1910,7 +1978,7 @@
     ctx.strokeRect(x - 6.5, y - 13.5, gw + 13, 28);
     ctx.fillStyle = '#eee6d7';
     ctx.font = '8px Silkscreen, monospace';
-    ctx.fillText('RANSOMWARE // ENCRYPTION CORE', x, y - 3);
+    ctx.fillText(b.mini ? 'ROOTKIT WARDEN // HIDDEN PROCESS' : 'RANSOMWARE // ENCRYPTION CORE', x, y - 3);
     const seg = (gw - (b.maxHp - 1)) / b.maxHp;
     for (let i = 0; i < b.maxHp; i++) {
       ctx.fillStyle = i < b.hp ? (i < 3 ? '#ff6b3d' : '#d9ee4c') : 'rgba(238,230,215,.15)';
@@ -1999,6 +2067,7 @@
     const sy = game.shake > 0 ? (Math.random() - 0.5) * game.shake : 0;
     ctx.translate(Math.round(-game.camX + sx), Math.round(sy));
     drawTiles();
+    drawChase();
     drawEnts();
     drawBoss();
     drawPlayer();
@@ -2123,7 +2192,7 @@
     loadLevel(game.sector, { hearts: sv.hearts || 3 });
     game.mode = 'play';
     setOverlay(null);
-    A.playMusic(game.sector === LV.LEVELS.length - 1 ? 's7' : 's' + (game.sector + 1));
+    A.playMusic('s' + (game.sector + 1));
   }
 
   function startRun() {

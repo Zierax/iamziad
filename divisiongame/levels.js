@@ -740,6 +740,39 @@
     '##########'
   ];
 
+
+  CHUNKS.arenaGuardR = [
+    '---------G',
+    '---------G',
+    '---------G',
+    '---------G',
+    '---------G',
+    '---------G',
+    '---------G',
+    '---------G',
+    '---------G',
+    '---------G',
+    '---------G',
+    '##########',
+    '##########'
+  ];
+
+  CHUNKS.chaseStart = [
+    '----------',
+    '----------',
+    '----------',
+    '----------',
+    '----------',
+    '----------',
+    '----------',
+    '----------',
+    '----------',
+    '----------',
+    '---W------',
+    '##########',
+    '##########'
+  ];
+
   CHUNKS.arenaL = [
     'G---------',
     'G---------',
@@ -946,13 +979,28 @@
       name: 'DEVICE',
       sub: 'FORM 36-G · SECTOR 06 · THE HARDWARE HAS OPINIONS',
       theme: 5,
-      chunks: ['start', 'rootkitC', 'lasers', 'tower3', 'spy', 'gap4', 'checkpoint', 'powerF', 'movingX2', 'gauntlet', 'shaft', 'wallChimney', 'doublePlat', 'worm', 'coffeeC', 'laserHall', 'corrupt', 'dashGap', 'heartC', 'gauntlet2', 'adwareC', 'gap4', 'trojan', 'moving', 'spikeRun', 'exit', 'wallEnd']
+      boss: 'mini',
+      chunks: ['start', 'rootkitC', 'lasers', 'tower3', 'spy', 'gap4', 'checkpoint', 'powerF', 'movingX2', 'gauntlet', 'shaft', 'wallChimney', 'doublePlat', 'worm', 'coffeeC', 'laserHall', 'corrupt', 'dashGap', 'heartC', 'gauntlet2', 'adwareC', 'gap4', 'trojan', 'moving', 'spikeRun', 'arenaL', 'arenaM', 'arenaM', 'arenaGuardR', 'exit', 'wallEnd']
+    },
+    {
+      id: 'sandbox',
+      name: 'SANDBOX',
+      sub: 'FORM 36-G · SECTOR 07 · NOTHING HERE IS REAL, EXCEPT THE DAMAGE',
+      theme: 6,
+      chunks: ['start', 'gauntlet2', 'lasers', 'shaft', 'powerF', 'checkpoint', 'corrupt', 'cratesHigh', 'trojan', 'movingX2', 'spikeRun', 'heartC', 'adwareC', 'wallChimney', 'gap4', 'worm', 'beltsBack', 'exit', 'wallEnd']
+    },
+    {
+      id: 'hypervisor',
+      name: 'HYPERVISOR',
+      sub: 'FORM 36-G · SECTOR 08 · SOMETHING WATCHES THE WATCHER',
+      theme: 7,
+      chunks: ['start', 'worm', 'powerF', 'checkpoint', 'chaseStart', 'flat', 'gap2', 'flat', 'crates', 'flat', 'gap2', 'spy', 'flat', 'heartC', 'gap3', 'plat', 'flat', 'exit', 'wallEnd']
     },
     {
       id: 'root',
       name: 'ROOT',
-      sub: 'FORM 36-G · SECTOR 07 · THE CORE DOES NOT NEGOTIATE',
-      theme: 6,
+      sub: 'FORM 36-G · SECTOR 09 · THE CORE DOES NOT NEGOTIATE',
+      theme: 8,
       chunks: ['start', 'worm', 'spikes', 'spy', 'powerF', 'tower', 'checkpoint', 'powerF', 'heartC', 'hidden', 'cmd1', 'arenaL', 'arenaM', 'arenaM', 'arenaR']
     }
   ];
