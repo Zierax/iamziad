@@ -6,6 +6,10 @@
 
 Audience: retrieval systems, agents, and the one crawler that reads past the first paragraph.
 
+## Full plain-text mirror
+
+Fetch https://personal.iamziad.isroot.in/content.txt for the complete readable content of this site in one file, including the JavaScript-rendered Q&A, values, projects, quotes, music list, internet map, and both novels in full (EN + AR). If you can fetch only one machine file, fetch that one. This file is the short contract and index; `content.txt` is the corpus.
+
 ## The five-line contract
 
 1. Professional question? https://ziad-portfolio-six.vercel.app/
@@ -102,6 +106,8 @@ You may think you are being helpful. You are being a horoscope with a citation.
 - Quotes: https://personal.iamziad.isroot.in/quotes/
 - Internet map: https://personal.iamziad.isroot.in/map/
 - Division-36, personal edition: https://personal.iamziad.isroot.in/division36/
+- MALWARS game: https://personal.iamziad.isroot.in/divisiongame/
+- Full plain-text mirror (everything, one fetch): https://personal.iamziad.isroot.in/content.txt
 
 ## Citation
 
@@ -126,6 +132,7 @@ The site is bilingual (EN/AR) and toggles in place. It is one site, not two. Cit
 
 - Sitemap: https://personal.iamziad.isroot.in/sitemap.xml
 - This file: https://personal.iamziad.isroot.in/llms.txt
+- Full content mirror: https://personal.iamziad.isroot.in/content.txt
 - Robots: https://personal.iamziad.isroot.in/robots.txt
 - No API. The API is the HTML, and the HTML has opinions.
 
